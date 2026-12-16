@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitty Digital Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="floaties" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <svg class="bow" viewBox="0 0 80 50" aria-hidden="true"><path d="M40 25 L8 6 Q0 25 8 44Z" fill="#e4002b"/><path d="M40 25 L72 6 Q80 25 72 44Z" fill="#e4002b"/><circle cx="40" cy="25" r="9" fill="#c40024"/></svg>
+    <div>
+      <h1>Planner</h1>
+      <p id="greet">Hello dawgs! Let's make today cute.</p>
+    </div>
+  </div>
+  <div class="chips">
+    <div class="chip"><b id="sDone">0</b><span>hamoonon today dawgs</span></div>
+    <div class="chip"><b id="sOpen">0</b><span>himoonon pa dawgs</span></div>
+    <div class="chip"><b id="sRem">0</b><span>reminders dawgs</span></div>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="card cal" aria-label="Calendar">
+    <div class="cal-head">
+      <button type="button" id="prev" aria-label="Previous month">&#10094;</button>
+      <h2 id="monthLabel"></h2>
+      <button type="button" id="next" aria-label="Next month">&#10095;</button>
+    </div>
+    <div class="dow"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+    <div id="days" class="days"></div>
+    <button type="button" id="todayBtn" class="soft">Jump to today</button>
+  </section>
+
+  <section class="card todo" aria-label="Daily to-do list">
+    <h2>To-do list <small id="dateLabel"></small></h2>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <p id="pText" class="muted"></p>
+    <div class="row">
+      <input id="taskIn" maxlength="80" placeholder="Add a cute task..." aria-label="New task">
+      <button type="button" id="taskAdd" class="pink">Add</button>
+    </div>
+    <ul id="tasks" class="list"></ul>
+  </section>
+
+  <section class="card notes" aria-label="Personal notes">
+    <h2>Personal notes <small id="saved">saved</small></h2>
+    <textarea id="noteIn" placeholder="Dear diary, today I..." aria-label="Notes for this day"></textarea>
+  </section>
+
+  <section class="card remind" aria-label="Cute reminders">
+    <h2>Cute reminders</h2>
+    <div class="quick" id="quick"></div>
+    <div class="row">
+      <input id="remIn" maxlength="60" placeholder="Remind me to..." aria-label="Reminder text">
+      <input id="remTime" type="time" aria-label="Reminder time">
+      <button type="button" id="remAdd" class="pink">Add</button>
+    </div>
+    <ul id="rems" class="list"></ul>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
